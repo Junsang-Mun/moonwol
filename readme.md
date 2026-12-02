@@ -14,7 +14,7 @@ This is the second version of moonwol. After using v1 for a while, I fixed the p
 
 - **Mods on every layer.** Each non-base layer has Shift/Alt/Ctrl/Cmd on the home row of the hand that isn't busy, so I can hold a layer and add modifiers without moving.
 - **Numpad-shaped numbers and F-keys.** Numbers moved from the top row into a 3×3 grid, and F1–F12 follow the same shape.
-- **Editing on the nav layer.** Arrows sit on `HJKL`, with Undo/Cut/Copy/Paste/Redo on the other hand.
+- **Editing on the nav layer.** Arrows sit on `HJKL`, with Undo/Cut/Copy/Paste/Redo on the other hand. The opposite thumb keys switch tabs (Ctrl+Shift+Tab / Ctrl+Tab), which works in Chrome, Safari, VS Code and most other tabbed apps.
 - **Thumbs carry the layers.** Each thumb key taps as a key and holds as a layer.
 
 What I did *not* take from Miryoku is home row mods on the base layer. See below for why.
@@ -48,6 +48,8 @@ Home row mods slowed me to a crawl and made typing miserable, so I ditched them.
 
 Modifiers live on combos (`S`+`D` = Cmd, `X`+`C` = Alt, ...) and on the home row of every non-base layer instead. The one exception is the 34-key version: it has no outer columns, so the outer pinky keys (`A`, `Z`, `;`, `/`) double as Ctrl and Shift.
 
+On the Sweep, the right Shift (`/`) turns into Shift as soon as another key is pressed while it is held (`HOLD_ON_OTHER_KEY_PRESS`). Without this, quickly rolling Shift into a Korean double consonant (ㅆ, ㄲ, ...) came out as `/` followed by the plain consonant. The left Shift (`Z`) keeps the default behavior, because `Z` is ㅋ in Korean and gets rolled into the next vowel all the time.
+
 ### 3. UNIX-Friendly
 
 Yes, Windows dominates the market, but I don't care. I use a Mac as my daily driver and Linux as my backup machine.
@@ -66,26 +68,35 @@ bottom badges mark tap-hold keys; hanging badges mark combos.
 
 ## Build
 
-Both versions share the same `config.h` and `rules.mk`:
+Both versions share almost the same `config.h` and `rules.mk`:
 
 - `TAPPING_TERM 200`, `PERMISSIVE_HOLD`
 - `COMBO_TERM 40`
 - `EE_HANDS` (each half remembers whether it is left or right)
 - `LTO_ENABLE` (smaller firmware)
 
-They are set up for an **RP2040** controller by default. For a **Pro Micro**, see [Pro Micro](#pro-micro-atmega32u4) below.
+The differences:
 
-### 1. Copy the keymap into `qmk_firmware`
+| | Corne | Sweep |
+|---|---|---|
+| Controller | RP2040 (`CONVERT_TO = rp2040_ce`) | Pro Micro (ATmega32U4) |
+| `HOLD_ON_OTHER_KEY_PRESS_PER_KEY` | — | on, for right Shift only |
+
+### 1. Link the keymap into `qmk_firmware`
 
 | Keyboard | From this repo | To |
 |---|---|---|
-| Corne | `crkbd/` | `keyboards/crkbd/keymaps/moonwol/` |
-| Sweep | `sweep/` | `keyboards/ferris/keymaps/moonwol/` |
+| Corne | `crkbd/` | `keyboards/crkbd/keymaps/moonwol` |
+| Sweep | `sweep/` | `keyboards/ferris/keymaps/moonwol` |
+
+Use a symlink rather than a copy, so edits in this repo are what QMK actually builds:
 
 ```sh
-cp -r crkbd ~/qmk_firmware/keyboards/crkbd/keymaps/moonwol
-cp -r sweep ~/qmk_firmware/keyboards/ferris/keymaps/moonwol
+ln -s "$PWD/crkbd" ~/qmk_firmware/keyboards/crkbd/keymaps/moonwol
+ln -s "$PWD/sweep" ~/qmk_firmware/keyboards/ferris/keymaps/moonwol
 ```
+
+If a `moonwol` folder already exists there, move it out of the way first. Otherwise `ln -s` puts the link *inside* that folder and QMK keeps building the old copy.
 
 ### 2. Build and flash
 
@@ -143,7 +154,9 @@ qmk flash -kb crkbd/rev1 -km moonwol -bl avrdude-split-right
 
 For the Sweep, use `-kb ferris/sweep` instead.
 
-When `qmk flash` starts waiting for the board, press the reset button (or short `RST` and `GND`) or press `BOOT` on the FN layer.
+When `qmk flash` starts waiting for the board, press `BOOT` on the FN layer or double-tap the reset button (or short `RST` and `GND` twice). The bootloader only stays open for about 8 seconds, so start `qmk flash` first and reset second.
+
+On the 32U4, combos and macros can push the firmware past its ~28 KB limit. If the build says the firmware is too large, keep `LTO_ENABLE = yes` and turn off anything you don't use in `rules.mk`.
 
 ## License
 

@@ -61,7 +61,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [_FN] = LAYOUT_split_3x5_2(
-        KC_F10,  KC_F1,   KC_F2,   KC_F3,   M_SHOT,       XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+        KC_F10,  KC_F1,   KC_F2,   KC_F3,   M_SHOT,       XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, QK_BOOT,
         KC_F11,  KC_F4,   KC_F5,   KC_F6,   M_LOCK,       XXXXXXX, KC_RGUI, KC_RCTL, KC_RALT, KC_RSFT,
         KC_F12,  KC_F7,   KC_F8,   KC_F9,   XXXXXXX,      XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
                                    M_DSKL,  M_DSKR,       KC_BSPC, _______
