@@ -1,5 +1,7 @@
 # moonwol — A Simple Keymap for 34-Key and 42-Key Keyboards
 
+**English** | [한국어](./readme.ko.md)
+
 I tried hard to settle on an existing keymap, but every one I tried had something that bugged me.
 
 So I figured: why not make my own?
