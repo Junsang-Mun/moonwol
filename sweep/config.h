@@ -2,9 +2,10 @@
 
 #define EE_HANDS
 
-#define TAPPING_TERM
+#define TAPPING_TERM 200
 #define PERMISSIVE_HOLD
 #define TAPPING_TERM_PER_KEY
+#define HOLD_ON_OTHER_KEY_PRESS_PER_KEY
 
 #define COMBO_TERM 40
 

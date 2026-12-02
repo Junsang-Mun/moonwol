@@ -27,6 +27,8 @@ enum layers { _BASE, _SYM, _NUM, _NAV, _FN };
 #define M_LOCK  C(G(KC_Q))     // 화면 잠금
 #define M_DSKL  C(KC_LEFT)     // 왼쪽 데스크탑
 #define M_DSKR  C(KC_RGHT)     // 오른쪽 데스크탑
+#define M_TABL  C(S(KC_TAB))  // 이전 탭 (Ctrl+Shift+Tab)
+#define M_TABR  C(KC_TAB)     // 다음 탭 (Ctrl+Tab)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
@@ -55,7 +57,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,      KC_HOME, KC_PGDN, KC_PGUP, KC_END,  XXXXXXX,
         KC_LSFT, KC_LALT, KC_LCTL, KC_LGUI, XXXXXXX,      KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, XXXXXXX,
         M_UNDO,  M_CUT,   M_COPY,  M_PSTE,  M_REDO,       XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
-                                   KC_TAB,  KC_SPC,       _______, KC_ENT
+                                   M_TABL,  M_TABR,       _______, KC_ENT
     ),
 
     [_FN] = LAYOUT_split_3x5_2(
@@ -88,3 +90,13 @@ combo_t key_combos[] = {
     COMBO(bsp_sym, KC_BSPC),
     COMBO(bsp_num, KC_BSPC),
 };
+
+// SFT_SLS를 누른 상태에서 다른 키가 눌리면 즉시 Shift로 확정 (ㅃㅉㄸㄲㅆ용)
+bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case SFT_SLS:
+            return true;
+        default:
+            return false;
+    }
+}

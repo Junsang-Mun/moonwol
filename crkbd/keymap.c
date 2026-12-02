@@ -19,6 +19,8 @@ enum layers { _BASE, _SYM, _NUM, _NAV, _FN };
 #define DSK_L   C(KC_LEFT)
 #define DSK_R   C(KC_RGHT)
 #define MSN_CTL C(KC_UP)
+#define PREVTAB C(S(KC_TAB))       // 이전 탭 (Ctrl+Shift+Tab)
+#define NEXTTAB C(KC_TAB)          // 다음 탭 (Ctrl+Tab)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BASE] = LAYOUT_split_3x6_3(
@@ -43,7 +45,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_TAB,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,    KC_HOME, KC_PGDN, KC_PGUP, KC_END,  XXXXXXX, KC_BSPC,
         KC_LCTL, KC_LSFT, KC_LALT, KC_LCTL, KC_LGUI, XXXXXXX,    KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, XXXXXXX, XXXXXXX,
         KC_LSFT, UNDO,    CUT,     COPY,    PASTE,   REDO,       XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_RSFT,
-                                   KC_ESC,  KC_TAB,  KC_SPC,     _______, KC_ENT,  KC_CAPS
+                                   KC_ESC,  PREVTAB, NEXTTAB,    _______, KC_ENT,  KC_CAPS
     ),
     [_FN] = LAYOUT_split_3x6_3(
         KC_TAB,  KC_F10,  KC_F1,   KC_F2,   KC_F3,   SCRSHOT,    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, QK_BOOT, KC_BSPC,

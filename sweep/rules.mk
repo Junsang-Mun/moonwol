@@ -1,5 +1,3 @@
-CONVERT_TO = rp2040_ce
-
 LTO_ENABLE = yes
 COMBO_ENABLE = yes
 BOOTMAGIC_ENABLE = yes
